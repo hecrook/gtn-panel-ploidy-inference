@@ -25,16 +25,46 @@ vcf_makeVafInput <- function(files){
     mutate(alt_af = as.double(alt_ad) / as.double(depth))
 }
 
-plot_vaf <- function(input){
-  ggplot(input, mapping = aes(x = alt_af)) +
-    geom_histogram(binwidth = 0.02, fill = "#c90076", color = "black", alpha = 0.7) +
-    xlab("VAF") +
+plot_vaf <- function(input, plot_peaks = FALSE){
+  ######################
+  ### Main histogram ###
+  ######################
+  plot <- ggplot(input,
+                 aes(x = alt_af)) +
+    geom_histogram(binwidth = 0.02, fill = "#49759C", alpha = 0.7) +
+    xlab("Germline Variant AF") +
     ylab("Count") +
     # theme(axis.title.x = element_text(size = 15), axis.title.y = element_text(size = 15)) +
     # theme(axis.text.x = element_text(size = 14), axis.text.y = element_text(size = 14)) +
     theme_minimal() +
     ggtitle(paste0(input$sampleid)) +
     coord_cartesian(xlim = c(0.0, 1.0))
+  
+  ##################
+  ### plot peaks ###
+  ##################
+  if (plot_peaks) {
+    # find peaks first
+    real_density <- density(input$alt_af, bw = "SJ")
+    real_peaks <- findpeaks(real_density$y, threshold = 0.05)
+    real_peaks_x <- sort(real_density$x[real_peaks[,2]])
+    
+    # create data frame for peak labels
+    peak_labels <- data.frame(
+      peak_n = 1:length(real_peaks_x),
+      label = as.character(round(real_peaks_x, 3)),
+      y = ggplot_build(plot)$data[[1]]$y |> max()
+    )
+    
+    # add peaks to plot
+    plot <-  plot + 
+      geom_vline(xintercept = real_peaks_x, color = "#383838", linetype = "dashed") +
+      geom_text(data = peak_labels, aes(x = as.numeric(label), 
+                                        y = y, 
+                                        label = round(as.numeric(label), 3)), 
+                inherit.aes = FALSE, color = "#383838", size = 3, vjust = -0.8, hjust = 1.2)
+    
+  }
 }
 
 # # Load the data
