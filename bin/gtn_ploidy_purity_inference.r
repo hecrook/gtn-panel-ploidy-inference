@@ -17,7 +17,7 @@ vcf_data <- vcf_makeVafInput(vcf_file)
 run_abc <- function(vcf_df,
                     nsim = 10000,
                     loci = nrow(vcf_df),
-                    threshold = 0.03,
+                    threshold = 0.1,
                     sd = 0.02) {
     # Create empty data frame to load results into (accepted parameter sets)
     accepted_params <- data.frame(
@@ -102,7 +102,7 @@ run_abc <- function(vcf_df,
 abc_results <- run_abc(vcf_df = vcf_data, 
                        nsim = 10000, 
                        loci = nrow(vcf_data), 
-                       threshold = 0.03, 
+                       threshold = 0.1, 
                        sd = 0.02)
 
 # Write all accepted parameters to file
