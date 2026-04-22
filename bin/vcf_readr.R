@@ -65,6 +65,7 @@ plot_vaf <- function(input, plot_peaks = FALSE){
                 inherit.aes = FALSE, color = "#383838", size = 3, vjust = -0.8, hjust = 1.2)
     
   }
+  return(plot)
 }
 
 # # Load the data

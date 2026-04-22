@@ -133,7 +133,7 @@ best_sim <- simulate_polyploid_BAF_normdip(ploidy = best_fit$ploidy,
 best_sim_plot <- plot_polyploid_BAF_title_fp_th(best_sim, peaks = as.numeric(unlist(str_split(best_fit$peaks, ":")))) + 
                  ggtitle(paste0(sampleid, " - Simulated BAF with best fit parameters"), 
                          subtitle = paste0("Ploidy: ", best_fit$ploidy, " Purity: ", round(best_fit$purity, 2)))
-real_plot <- plot_vaf(vcf_data) + 
+real_plot <- plot_vaf(vcf_data, plot_peaks = TRUE) + 
              ggtitle(paste0(sampleid, " - Real BAF"), 
              subtitle = paste0("Ploidy: Unknown", " Purity: Unknown"))
 combined_plot <- grid.arrange(real_plot, best_sim_plot, nrow = 1)
