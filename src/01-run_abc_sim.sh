@@ -14,7 +14,7 @@ mamba activate pur_pl_env
 
 # Script to run all samples through abc rejection of polyploid simulations to determine cellularity/ploidy
 BASE_DIR=$(dirname `pwd`)
-vcfs=(/data/scratch/DMP/UCEC/EVOLIMMU/hcrook/gestational_tmb/data/deepomics/*/*.vcf)
-sampleid=$(dirname ${vcfs[$SLURM_ARRAY_TASK_ID]} | xargs basename)
+vcfs=(/data/scratch/DMP/UCEC/EVOLIMMU/hcrook/gestational_tmb/results/sol1_germvars/*/*.vcf.gz)
+sampleid=$(dirname ${vcfs[$SLURM_ARRAY_TASK_ID]} | xargs basename)_TMB
 
-${BASE_DIR}/bin/gtn_ploidy_purity_inference.r ${sampleid} ${vcfs[$SLURM_ARRAY_TASK_ID]} ${BASE_DIR}/results/ploidy_purity_inference/${sampleid}
+${BASE_DIR}/bin/gtn_ploidy_purity_inference.r ${sampleid} ${vcfs[$SLURM_ARRAY_TASK_ID]} ${BASE_DIR}/results/ploidy_purity_inference/sol1_germvars/${sampleid}

@@ -4,6 +4,7 @@ library(gridExtra)
 library(pracma)
 source("../bin/gtn_sim_ploidy_baf_functions.r")
 source("../bin/vcf_readr.R")
+Sys.setenv("VROOM_CONNECTION_SIZE" = 231072)
 
 args <- commandArgs(trailingOnly = TRUE)
 
