@@ -66,14 +66,14 @@ run_abc <- function(vcf_df,
             next  # Skip to the next iteration if the number of peaks does not match
         } else {
         #### 2nd rejection step: distance between peaks less than threshold? ####
-        # Calculate euclidean distance between the simulated and observed BAF peaks (euclidean distance)
+        # Calculate distance between the simulated and observed BAF peaks (xval - xval)
             dist_mat <- tibble(
                         peak_n = seq_len(length(real_peaks_x)),
                         real_peak_x = real_peaks_x, 
                         sim_peak_x = sim_peaks_x
                         ) |> 
                         rowwise() |> 
-                        mutate(dist = sqrt(sum((real_peak_x - sim_peak_x) ^ 2)))
+                        mutate(dist = abs(real_peak_x - sim_peak_x))
             dist <- dist_mat |>
                         pull(dist)
             accept <- TRUE
