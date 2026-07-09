@@ -1,13 +1,28 @@
 # Functions for Simulating the allele frequency of germline variants in gestational tumours.
 
 simulate_polyploid_BAF_normdip <- function(ploidy = 2, purity = 0.5, loci = 1000, sd = 0.01) {
+  purity <- as.numeric(purity)
+  ploidy <- as.numeric(ploidy)
+  if (length(purity) != 1 || is.na(purity)) {
+    stop("purity must be a single numeric value")
+  }
+  if (length(ploidy) != 1 || is.na(ploidy)) {
+    stop("ploidy must be a single numeric value")
+  }
   # Create populations table
   populations <- list(
     list(N = ploidy, X = purity), # tumour pop
     list(N = 2, X = 1 - purity) # normal pop
   )
   # Validate population proportions sum to 1
-  if (abs(sum(sapply(populations, function(p) p$X)) - 1) > 1e-6) {
+  proportions <- vapply(populations, function(p) {
+    x <- p$X
+    if (!is.numeric(x) || length(x) != 1 || is.na(x)) {
+      stop("Population proportion X must be a single numeric value")
+    }
+    x
+  }, numeric(1))
+  if (abs(sum(proportions) - 1) > 1e-6) {
     stop("Population proportions must sum to 1")
   }
 

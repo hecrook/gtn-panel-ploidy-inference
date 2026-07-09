@@ -32,10 +32,10 @@ run_abc <- function(vcf_df,
     ######## Run ABC ########
     #########################
     # Define priors
-    purities <- round(seq(0.1, 0.95, 0.01))
-    ploidies <- round(seq(from = 2,
-                  to = 6,
-                  by = 1))
+    purities <- round(seq(0.1, 0.95, 0.01), 2)
+    ploidies <- seq(from = 2,
+                    to = 6,
+                    by = 1)
     # Loop through simulations
     for (i in 1:nsim) {
         # Sample parameters from the prior distributions
